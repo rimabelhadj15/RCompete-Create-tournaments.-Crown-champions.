@@ -447,3 +447,290 @@ button {
         transform: translateY(0);
     }
 }
+:root {
+    --background: #f4f8f7;
+    --sidebar: #ffffff;
+    --surface: #ffffff;
+    --surface-hover: #eaf5f2;
+    --border: #dce9e5;
+    --text: #17352c;
+    --muted: #71877f;
+    --accent: #168b55;
+    --accent-light: #8ed8f0;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+}
+
+.sidebar {
+    background: #ffffff;
+    border-right: 1px solid var(--border);
+}
+
+.brand-icon,
+.profile-avatar {
+    background: var(--accent);
+    color: white;
+}
+
+.nav-link {
+    color: var(--muted);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #e5f5ee;
+    color: var(--accent);
+}
+
+.main-content {
+    background: var(--background);
+}
+
+.topbar {
+    border-bottom: 1px solid var(--border);
+}
+
+.welcome-section {
+    background: linear-gradient(120deg, #168b55, #8ed8f0);
+    color: white;
+}
+
+.welcome-description,
+.welcome-tag {
+    color: white;
+}
+
+.stat-card,
+.competition-card,
+.all-match-card {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.stat-card p,
+.stat-card span,
+.competition-meta {
+    color: var(--muted);
+}
+
+.primary-button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #106d42;
+}
+
+.app-page.hidden {
+    display: none;
+}
+
+.app-page {
+    animation: pageAppear 0.2s ease;
+}
+
+@keyframes pageAppear {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.competition-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    margin: 25px 0;
+}
+
+.competition-tab {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    padding: 13px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+.competition-tab.active {
+    color: var(--accent);
+    border-bottom: 3px solid var(--accent);
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.detail-header h2 {
+    font-size: 28px;
+    margin: 8px 0;
+}
+
+.back-button {
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-weight: 700;
+    cursor: pointer;
+    padding: 8px 0;
+}
+
+.competition-card {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.competition-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.competition-card h3 {
+    font-size: 22px;
+}
+
+.open-label {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.competition-actions {
+    align-items: center;
+    justify-content: space-between;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.content-heading {
+    font-size: 20px;
+    margin: 25px 0 15px;
+}
+
+.match-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+.match-round {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+.match-teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.match-teams strong {
+    font-size: 21px;
+    flex: 1;
+}
+
+.match-score {
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.match-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+}
+
+.match-status {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.postponed-match {
+    border-color: #e9c58d;
+    background: #fffaf0;
+}
+
+.match-actions button {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #eaf5f2;
+    color: var(--accent);
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.team-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.team-number {
+    background: #e5f5ee;
+    color: var(--accent);
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-weight: 800;
+}
+
+.empty-message {
+    background: white;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+    padding: 35px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .match-teams strong {
+        font-size: 16px;
+    }
+
+    .detail-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
