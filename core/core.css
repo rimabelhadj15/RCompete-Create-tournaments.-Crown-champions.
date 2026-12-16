@@ -1573,3 +1573,100 @@ a {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* RESPONSIVE SIDEBAR TOGGLE */
+.app-layout {
+    width: 100%;
+}
+.sidebar {
+    width: 258px;
+    transition: width .3s ease, padding .3s ease, opacity .25s ease, transform .3s ease;
+    overflow-x: hidden;
+}
+.main-content {
+    width: calc(100% - 258px);
+    transition: width .3s ease, margin-left .3s ease;
+}
+.menu-toggle {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid rgba(139, 216, 244, .24);
+    border-radius: 12px;
+    color: var(--accent-blue);
+    background: linear-gradient(145deg, #173440, #102630);
+    cursor: pointer;
+    transition: .22s ease;
+}
+.menu-toggle:hover {
+    border-color: var(--accent);
+    background: #1a414a;
+    transform: translateY(-1px);
+}
+.menu-toggle span {
+    width: 18px;
+    height: 2px;
+    border-radius: 3px;
+    background: currentColor;
+    transition: transform .25s ease, opacity .2s ease;
+}
+.app-layout.sidebar-hidden .sidebar {
+    width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border-right: 0;
+    opacity: 0;
+    transform: translateX(-12px);
+    pointer-events: none;
+}
+.app-layout.sidebar-hidden .main-content {
+    width: 100%;
+    margin-left: 0;
+}
+.app-layout.sidebar-hidden .menu-toggle span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+.app-layout.sidebar-hidden .menu-toggle span:nth-child(2) {
+    opacity: 0;
+}
+.app-layout.sidebar-hidden .menu-toggle span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+@media (max-width: 760px) {
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 22px 16px;
+    }
+    .sidebar {
+        z-index: 100;
+        box-shadow: 18px 0 55px rgba(0,0,0,.5);
+    }
+    .topbar {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+    .topbar-heading {
+        flex: 1;
+    }
+    .topbar-actions {
+        margin-left: auto;
+    }
+}
+@media (max-width: 480px) {
+    .topbar-actions {
+        gap: 10px;
+    }
+    .topbar-note {
+        display: none;
+    }
+    .topbar h1 {
+        font-size: 21px;
+    }
+}
