@@ -39,8 +39,13 @@ export async function initializeCompetitions() {
 
     sidebarToggle?.addEventListener("click", () => {
         const isHidden = appLayout.classList.toggle("sidebar-hidden");
+        appLayout.classList.add("sidebar-transitioning");
         sidebarToggle.setAttribute("aria-expanded", String(!isHidden));
         sidebarToggle.setAttribute("aria-label", isHidden ? "Show sidebar" : "Hide sidebar");
+
+        window.setTimeout(() => {
+            appLayout.classList.remove("sidebar-transitioning");
+        }, 450);
     });
 
     function escapeHTML(value) {
