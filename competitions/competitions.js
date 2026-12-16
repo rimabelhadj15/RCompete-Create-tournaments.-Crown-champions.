@@ -33,6 +33,16 @@ export async function initializeCompetitions() {
     let selectedCompetitionId = null;
     let activeCompetitionTab = "overview";
 
+    // SIDEBAR TOGGLE
+    const appLayout = document.querySelector(".app-layout");
+    const sidebarToggle = document.getElementById("sidebar-toggle");
+
+    sidebarToggle?.addEventListener("click", () => {
+        const isHidden = appLayout.classList.toggle("sidebar-hidden");
+        sidebarToggle.setAttribute("aria-expanded", String(!isHidden));
+        sidebarToggle.setAttribute("aria-label", isHidden ? "Show sidebar" : "Hide sidebar");
+    });
+
     function escapeHTML(value) {
         return String(value ?? "").replace(/[&<>"']/g, character => ({
             "&": "&amp;",
