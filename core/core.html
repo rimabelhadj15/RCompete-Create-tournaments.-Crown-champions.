@@ -1,87 +1,215 @@
+
 <div class="app-layout">
     <aside class="sidebar">
-        <div class="brand">
-            <div class="brand-icon">R</div>
-            <span>RCompete</span>
-        </div>
+        <a class="brand" href="#" aria-label="RCompete home">
+            <span class="brand-icon">R<span>.</span></span>
+            <span class="brand-copy">
+                <strong>RCompete</strong>
+                <small>COMPETITION STUDIO</small>
+            </span>
+        </a>
 
-        <p class="sidebar-label">MENU</p>
-        <nav class="navigation">
-            <a href="#" class="nav-link active" data-page="dashboard">⌂ Dashboard</a>
-            <a href="#" class="nav-link" data-page="competitions">▦ Competitions</a>
-            <a href="#" class="nav-link" data-page="matches">⚽ Matches</a>
-            <a href="#" class="nav-link" data-page="leaderboard">♛ Leaderboard</a>
-            <a href="#" class="nav-link" data-page="settings">⚙ Settings</a>
+        <div class="sidebar-section-label">WORKSPACE</div>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.5"/><rect x="13.5" y="10.5" width="7" height="10" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+                </span>
+                <span>Overview</span>
+                <span class="nav-current"></span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="competitions">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 4h8v3a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1a4 4 0 0 0 4 4M16 6h3v1a4 4 0 0 1-4 4M12 11v5m-4 4h8m-7-4h6v4H9z"/></svg>
+                </span>
+                <span>Competitions</span>
+                <span class="nav-current"></span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="matches">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m12 7 3 2.2-1.1 3.5h-3.8L9 9.2 12 7Zm-3 5.7-3.5 2.5m7.4-2.5 3.5 2.5M9 9.2 6.8 6.8m8.2 2.4 2.2-2.4"/></svg>
+                </span>
+                <span>Matches</span>
+                <span class="nav-current"></span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="leaderboard">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 4h8v3a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1a4 4 0 0 0 4 4m7-5h3v1a4 4 0 0 1-4 4m-3 0v5m-4 4h8m-7-4h6v4H9z"/></svg>
+                </span>
+                <span>Standings</span>
+                <span class="nav-current"></span>
+            </a>
         </nav>
 
-        <div class="sidebar-footer">
-            <span class="status-dot"></span>
-            Ready to compete?
+        <div class="sidebar-lower">
+            <div class="sidebar-promo">
+                <div class="promo-orbit"></div>
+                <span class="promo-kicker">THE NEXT CHAMPION</span>
+                <strong>Starts with<br>your next match.</strong>
+                <span class="promo-line"></span>
+                <small>CREATE · COMPETE · CONQUER</small>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                <span>All systems ready</span>
+                <span class="status-live">LIVE</span>
+            </div>
         </div>
     </aside>
 
     <main class="main-content">
         <header class="topbar">
-            <div>
-                <p class="breadcrumb" id="current-page-name">Workspace / Dashboard</p>
-                <h1 id="page-title">Dashboard</h1>
+            <div class="topbar-heading">
+                <p class="breadcrumb" id="current-page-name">WORKSPACE <span>/</span> OVERVIEW</p>
+                <h1 id="page-title">Overview</h1>
             </div>
-            <div class="profile">
-                <div class="profile-avatar">R</div>
-                <span>Organizer</span>
+
+            <div class="topbar-actions">
+                <div class="topbar-note">
+                    <span class="topbar-note-dot"></span>
+                    YOUR SPORTS HQ
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">R</div>
+                    <div class="profile-copy">
+                        <strong>Organizer</strong>
+                        <small>Workspace admin</small>
+                    </div>
+                    <span class="profile-chevron">⌄</span>
+                </div>
             </div>
         </header>
 
+        <!-- DASHBOARD -->
         <section id="page-dashboard" class="app-page">
             <section class="welcome-section">
-                <div>
-                    <p class="welcome-tag">WELCOME TO RCOMPETE</p>
-                    <h2>Every competition<br>starts somewhere.</h2>
-                    <p class="welcome-description">
-                        Organize tournaments, manage matches and find your champions.
+                <div class="hero-copy">
+                    <p class="welcome-tag">
+                        <span class="hero-tag-line"></span>
+                        THE HOME OF YOUR COMPETITIONS
                     </p>
-                    <button id="dashboard-create-button" class="primary-button">
-                        + Create competition
-                    </button>
+
+                    <h2>Make every match<br><em>mean something.</em></h2>
+
+                    <p class="welcome-description">
+                        One place to build tournaments, follow every result, and crown the ones who rise to the top.
+                    </p>
+
+                    <div class="hero-actions">
+                        <button id="dashboard-create-button" class="primary-button">
+                            <span>Create a competition</span>
+                            <span class="button-arrow">↗</span>
+                        </button>
+                        <span class="hero-caption">YOUR GAME. YOUR RULES.</span>
+                    </div>
                 </div>
-                <div class="welcome-decoration">R</div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hero-glow hero-glow-one"></div>
+                    <div class="hero-glow hero-glow-two"></div>
+                    <div class="hero-orbit orbit-one"></div>
+                    <div class="hero-orbit orbit-two"></div>
+                    <div class="hero-visual-label">MATCHDAY / 001</div>
+
+                    <div class="hero-pitch">
+                        <div class="pitch-halfway"></div>
+                        <div class="pitch-center-circle"></div>
+                        <div class="pitch-box pitch-box-left"></div>
+                        <div class="pitch-box pitch-box-right"></div>
+                        <div class="pitch-ball">✦</div>
+                    </div>
+
+                    <div class="hero-visual-footer">
+                        <span>BUILT FOR THE GAME</span>
+                        <span>RC — 01</span>
+                    </div>
+                </div>
+
+                <div class="hero-bottom-glow"></div>
             </section>
 
-            <section class="stats-section">
-                <div class="stat-card">
-                    <p>Total competitions</p>
-                    <h3 id="total-competitions">0</h3>
-                    <span>All your tournaments</span>
+            <section class="dashboard-section">
+                <div class="dashboard-section-heading">
+                    <div>
+                        <p class="eyebrow">AT A GLANCE</p>
+                        <h2>Your competition overview</h2>
+                    </div>
+                    <span class="section-aside-label">YOUR SEASON, IN NUMBERS</span>
                 </div>
-                <div class="stat-card">
-                    <p>Matches played</p>
-                    <h3 id="total-matches">0</h3>
-                    <span>Across all competitions</span>
+
+                <div class="stats-section">
+                    <div class="stat-card stat-card-primary">
+                        <div class="stat-card-top">
+                            <span class="stat-icon">◈</span>
+                            <span class="stat-index">01 / 03</span>
+                        </div>
+                        <p>Total competitions</p>
+                        <h3 id="total-competitions">0</h3>
+                        <span>Every tournament you created</span>
+                        <div class="stat-card-accent"></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-top">
+                            <span class="stat-icon">◎</span>
+                            <span class="stat-index">02 / 03</span>
+                        </div>
+                        <p>Matches played</p>
+                        <h3 id="total-matches">0</h3>
+                        <span>Across all your competitions</span>
+                        <div class="stat-card-accent"></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-top">
+                            <span class="stat-icon">✳</span>
+                            <span class="stat-index">03 / 03</span>
+                        </div>
+                        <p>Active competitions</p>
+                        <h3 id="active-competitions">0</h3>
+                        <span>Currently in play</span>
+                        <div class="stat-card-accent"></div>
+                    </div>
                 </div>
-                <div class="stat-card">
-                    <p>Active competitions</p>
-                    <h3 id="active-competitions">0</h3>
-                    <span>Currently running</span>
+            </section>
+
+            <section class="dashboard-note">
+                <div class="dashboard-note-mark">✦</div>
+                <div>
+                    <strong>Every great season has a starting point.</strong>
+                    <p>Create your first competition and bring the whole tournament together.</p>
                 </div>
+                <span class="dashboard-note-index">RC / 2026</span>
             </section>
         </section>
 
+        <!-- COMPETITIONS -->
         <section id="page-competitions" class="app-page hidden">
             <div class="section-heading">
                 <div>
+                    <p class="eyebrow">YOUR TOURNAMENTS</p>
                     <h2>Your competitions</h2>
-                    <p>Open a competition to manage it.</p>
+                    <p>Every tournament, all in one place. Open one to step inside.</p>
                 </div>
+
                 <button id="open-create-competition" class="primary-button">
-                    + Create competition
+                    <span>New competition</span>
+                    <span class="button-arrow">↗</span>
                 </button>
             </div>
+
             <div id="competitions-list" class="competitions-list"></div>
         </section>
 
+        <!-- COMPETITION WORKSPACE -->
         <section id="page-competition-detail" class="app-page hidden">
             <button id="back-to-competitions" class="back-button">
-                ← All competitions
+                ← <span>All competitions</span>
             </button>
 
             <div id="competition-detail-header" class="detail-header"></div>
@@ -98,37 +226,50 @@
             <div id="competition-tab-content" class="competition-tab-content"></div>
         </section>
 
+        <!-- ALL MATCHES -->
         <section id="page-matches" class="app-page hidden">
             <div class="section-heading">
                 <div>
+                    <p class="eyebrow">THE FIXTURE LIST</p>
                     <h2>All matches</h2>
-                    <p>Matches from every competition.</p>
+                    <p>Every fixture across all your competitions.</p>
                 </div>
             </div>
+
             <div id="all-matches-list"></div>
         </section>
 
+        <!-- STANDINGS -->
         <section id="page-leaderboard" class="app-page hidden">
             <div class="section-heading">
                 <div>
-                    <h2>Leaderboard</h2>
-                    <p>Competition standings will appear here.</p>
+                    <p class="eyebrow">THE RACE TO THE TOP</p>
+                    <h2>Standings</h2>
+                    <p>See who's leading the competition.</p>
                 </div>
             </div>
+
             <div class="empty-state">
+                <div class="empty-state-symbol">✦</div>
                 <h3>No standings yet</h3>
                 <p>Open a competition to view its standings.</p>
             </div>
         </section>
 
+        <!-- SETTINGS -->
         <section id="page-settings" class="app-page hidden">
-            <h2>Settings</h2>
-            <p>More settings coming soon.</p>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PERSONALIZE YOUR SPACE</p>
+                    <h2>Settings</h2>
+                    <p>More workspace settings coming soon.</p>
+                </div>
+            </div>
         </section>
 
         <footer class="app-footer">
-            <span>RCompete</span>
-            <span>Create. Compete. Conquer.</span>
+            <span>RCOMPETE <i>®</i></span>
+            <span>CREATE <b>·</b> COMPETE <b>·</b> CONQUER</span>
         </footer>
     </main>
 </div>

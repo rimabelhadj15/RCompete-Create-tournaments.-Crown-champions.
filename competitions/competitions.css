@@ -1,22 +1,39 @@
 
-/* COMPETITION DIALOG */
+/* COMPETITION CREATION — PREMIUM DARK SURFACE */
 
 .competition-dialog {
-    width: min(560px, calc(100% - 30px));
-    max-height: 90vh;
+    width: min(590px, calc(100% - 28px));
+    max-height: 91vh;
     overflow-y: auto;
     margin: auto;
     padding: 30px;
-    background: #101714;
-    color: #f0f7f3;
-    border: 1px solid #263a30;
-    border-radius: 18px;
+    border: 1px solid rgba(130, 205, 208, .2);
+    border-radius: 20px;
+    color: #eaf7f7;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(54, 142, 150, .14), transparent 42%),
+        linear-gradient(145deg, #12232e, #0c1721 72%);
+    box-shadow: 0 30px 100px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.04);
+    animation: dialogEnter .28s cubic-bezier(.2,.8,.2,1) both;
 }
 
 .competition-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(5px);
+    background: rgba(2, 8, 13, .76);
+    backdrop-filter: blur(9px);
 }
+
+@keyframes dialogEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* DIALOG HEADER */
 
 .dialog-header {
     display: flex;
@@ -27,319 +44,404 @@
 }
 
 .dialog-tag {
-    color: #64c9c5;
-    font-size: 10px;
+    color: #78d7d1;
+    font-size: 8px;
     font-weight: 800;
-    letter-spacing: 1.5px;
-    margin-bottom: 9px;
+    letter-spacing: 1.8px;
+    margin-bottom: 10px;
 }
 
 .dialog-header h2 {
-    font-size: 23px;
+    color: #effafa;
+    font: 800 24px/1.2 'Manrope', sans-serif;
+    letter-spacing: -.9px;
     margin-bottom: 7px;
-    color: #f0f7f3;
 }
 
 .dialog-header p:last-child {
-    color: #91a99c;
-    font-size: 12px;
+    color: #87a1ac;
+    font-size: 11px;
+    line-height: 1.6;
 }
 
 .close-dialog {
-    background: transparent;
-    border: none;
-    color: #91a99c;
-    font-size: 27px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(142,192,199,.15);
+    border-radius: 9px;
+    color: #91aab4;
+    background: rgba(255,255,255,.035);
+    font-size: 22px;
     cursor: pointer;
-    transition: transform 0.2s ease, color 0.2s ease;
+    transition: transform .2s ease, color .2s ease, background .2s ease;
 }
 
 .close-dialog:hover {
-    color: #8ed8f0;
     transform: rotate(90deg);
+    color: #dffafa;
+    background: rgba(117,210,207,.12);
 }
 
 /* FORM */
 
 .form-group {
     display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-bottom: 19px;
     flex: 1;
+    flex-direction: column;
+    gap: 8px;
     min-width: 0;
+    margin-bottom: 17px;
 }
 
 .form-group label {
-    color: #f0f7f3;
-    font-size: 12px;
-    font-weight: 600;
+    color: #c5dadd;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2px;
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
     width: 100%;
-    background: #080d0b;
-    border: 1px solid #263a30;
-    border-radius: 9px;
-    padding: 12px;
-    color: #f0f7f3;
-    font-family: inherit;
-    font-size: 12px;
+    min-height: 43px;
+    padding: 12px 13px;
     outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid rgba(131,180,190,.17);
+    border-radius: 9px;
+    color: #eaf7f7;
+    background: rgba(5, 13, 20, .62);
+    font-family: inherit;
+    font-size: 11px;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #58727e;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: #64c9c5;
-    box-shadow: 0 0 0 3px rgba(100, 201, 197, 0.12);
-}
-
-.form-group textarea {
-    resize: vertical;
-    line-height: 1.7;
+    border-color: rgba(107,214,208,.62);
+    background: rgba(8, 20, 28, .9);
+    box-shadow: 0 0 0 3px rgba(107,214,208,.09);
 }
 
 .form-group select {
     cursor: pointer;
 }
 
+.form-group select option {
+    color: #eaf7f7;
+    background: #10202a;
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.75;
+}
+
 .field-hint {
-    color: #91a99c;
-    font-size: 10px;
+    color: #6e8994;
+    font-size: 9px;
+    line-height: 1.5;
 }
 
 .form-row {
     display: flex;
-    gap: 15px;
+    gap: 14px;
 }
 
 .form-error {
-    color: #ff7777;
-    font-size: 12px;
-    margin-bottom: 12px;
+    color: #ff9292;
+    font-size: 10px;
+    margin: 4px 0 10px;
 }
 
-/* DIALOG BUTTONS */
+/* DIALOG ACTIONS */
 
 .dialog-actions {
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
-    margin-top: 25px;
+    gap: 9px;
+    margin-top: 23px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(141,190,198,.11);
 }
 
 .cancel-button,
 .submit-button {
-    border: none;
+    min-height: 40px;
+    padding: 0 16px;
     border-radius: 9px;
-    padding: 12px 17px;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 10px;
+    font-weight: 800;
     cursor: pointer;
-    transition: transform 0.2s ease, background 0.2s ease;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
 }
 
 .cancel-button {
-    background: #1b2b2b;
-    color: #a5d6d5;
+    border: 1px solid rgba(131,180,190,.17);
+    color: #a2bac2;
+    background: rgba(255,255,255,.035);
 }
 
 .submit-button {
-    background: #399e9b;
-    color: white;
+    border: 1px solid rgba(177,255,247,.3);
+    color: #082024;
+    background: linear-gradient(120deg, #91e8dd, #60c9ce 60%, #7cc8e8);
+    box-shadow: 0 7px 20px rgba(71,194,194,.12);
 }
 
 .cancel-button:hover,
 .submit-button:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+}
+
+.cancel-button:hover {
+    color: #e5f7f7;
+    background: rgba(255,255,255,.07);
 }
 
 .submit-button:hover {
-    background: #48b8b2;
+    box-shadow: 0 11px 27px rgba(71,194,194,.22);
 }
 
 .cancel-button:active,
 .submit-button:active {
-    transform: translateY(0) scale(0.97);
+    transform: translateY(0) scale(.98);
 }
 
-/* COMPETITION LIST */
+/* COMPETITION CARDS */
 
 .competitions-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 14px;
 }
 
-/* BLUE-GREEN COMPETITION CARDS */
-
 .competition-card {
-    background: linear-gradient(120deg, #183c42, #214b55);
-    border: 1px solid #39717a;
-    border-radius: 14px;
-    padding: 22px;
-    color: #ffffff;
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    overflow: hidden;
+    padding: 21px;
+    border: 1px solid rgba(117,190,199,.18);
+    border-radius: 16px;
+    color: #edf9fa;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(82,184,187,.15), transparent 47%),
+        linear-gradient(135deg, #173541, #122632 65%, #10202d);
     cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.035);
+    animation: competitionReveal .48s cubic-bezier(.2,.7,.2,1) both;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
 
-    transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
+.competition-card::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: linear-gradient(180deg, #8de5dc, #4d9fc0);
+    opacity: .78;
+}
 
-    animation: cardAppear 0.45s ease both;
+.competition-card::after {
+    content: 'RC';
+    position: absolute;
+    z-index: -1;
+    right: 13px;
+    bottom: -30px;
+    color: rgba(185,235,235,.035);
+    font: 800 100px/1 'Manrope', sans-serif;
+    letter-spacing: -10px;
+    pointer-events: none;
 }
 
 .competition-card:hover {
     transform: translateY(-5px);
-    border-color: #79d3dc;
-    box-shadow: 0 10px 25px rgba(32, 145, 160, 0.18);
+    border-color: rgba(126,222,218,.42);
+    box-shadow:
+        0 20px 38px rgba(0,0,0,.24),
+        0 0 28px rgba(62,169,174,.08),
+        inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+.competition-card:active {
+    transform: translateY(-1px) scale(.995);
+}
+
+.competition-card:focus-visible {
+    outline: 2px solid #7fe0d9;
+    outline-offset: 3px;
 }
 
 .competition-card-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 15px;
+    gap: 12px;
+    margin-bottom: 19px;
 }
 
 .competition-card h3 {
-    font-size: 22px;
+    color: #f1fbfb;
+    font: 800 19px/1.25 'Manrope', sans-serif;
+    letter-spacing: -.5px;
     margin-bottom: 7px;
-    color: #ffffff;
+    overflow-wrap: anywhere;
 }
 
 .competition-card .competition-meta {
-    color: #b9dadd;
-    font-size: 12px;
+    color: #91b4bd;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .3px;
 }
 
 .competition-status {
-    padding: 6px 10px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border: 1px solid rgba(111,218,184,.19);
     border-radius: 20px;
-    background: #315d60;
-    color: #b8f0e9;
-    font-size: 11px;
-    font-weight: 700;
+    color: #9de4c8;
+    background: rgba(68,163,126,.12);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.competition-status::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #79ddb0;
+    box-shadow: 0 0 8px rgba(121,221,176,.65);
 }
 
 .competition-details {
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    color: #c1dfe1;
-    font-size: 12px;
     padding: 12px 0;
-    border-top: 1px solid #39717a;
+    border-top: 1px solid rgba(146,198,205,.13);
+    color: #a6c5ca;
+    font-size: 9px;
+    font-weight: 600;
 }
 
 .competition-actions {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 12px;
+    gap: 10px;
+    margin-top: 6px;
 }
 
 .open-label {
-    color: #8ed8f0;
-    font-weight: 700;
-    font-size: 12px;
-    transition: transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #8ce2dd;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    transition: gap .2s ease;
+}
+
+.open-label::after {
+    content: '↗';
+    font-size: 13px;
 }
 
 .competition-card:hover .open-label {
-    transform: translateX(4px);
+    gap: 11px;
 }
 
 .delete-competition {
-    border: 1px solid #54838a;
+    position: relative;
+    z-index: 2;
+    padding: 7px 10px;
+    border: 1px solid rgba(172,190,194,.16);
     border-radius: 7px;
-    background: transparent;
-    color: #c1dfe1;
-    padding: 8px 12px;
-    font-size: 11px;
+    color: #8da7ae;
+    background: rgba(5,13,20,.22);
+    font-size: 8px;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease;
 }
 
 .delete-competition:hover {
-    color: #ff9999;
-    border-color: #ff7777;
     transform: translateY(-2px);
+    color: #ffaaaa;
+    border-color: rgba(255,130,130,.35);
+    background: rgba(255,100,100,.07);
 }
 
-/* CARD APPEAR ANIMATION */
-
-@keyframes cardAppear {
+@keyframes competitionReveal {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(12px) scale(.985);
     }
-
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
     }
 }
 
-/* ALL MATCHES */
+/* MATCH COLLECTIONS + EMPTY STATES */
 
 .all-match-card {
-    background: #101714;
-    border: 1px solid #263a30;
-    border-radius: 12px;
-    padding: 16px;
+    padding: 13px;
     margin-bottom: 12px;
+    border: 1px solid rgba(125,180,190,.14);
+    border-radius: 14px;
+    background: rgba(14,26,36,.72);
 }
 
-/* EMPTY STATE */
+.all-match-card > .competition-meta {
+    color: #82a4ad;
+    font-size: 9px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
 
 .empty-state {
-    min-height: 210px;
-    border: 1px dashed #263a30;
-    border-radius: 14px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 25px;
-    background: #101714;
+    border-color: rgba(128,181,190,.2);
+    background: rgba(14,27,37,.72);
 }
 
 .empty-icon {
-    width: 50px;
-    height: 50px;
-    background: #1b3033;
-    border-radius: 14px;
-    display: grid;
-    place-items: center;
-    font-size: 23px;
-    margin-bottom: 13px;
+    background: rgba(83,181,178,.1);
+    color: #8ce0da;
 }
 
 .empty-state h3 {
-    font-size: 16px;
-    margin-bottom: 8px;
-    color: #f0f7f3;
+    color: #e5f2f3;
 }
 
 .empty-state p {
-    max-width: 340px;
-    color: #91a99c;
-    font-size: 12px;
-    line-height: 1.7;
+    color: #79939e;
 }
 
 /* RESPONSIVE */
 
 @media (max-width: 600px) {
     .competition-dialog {
-        padding: 20px;
+        padding: 22px 18px;
     }
 
     .form-row {
@@ -348,18 +450,21 @@
     }
 
     .competition-card {
-        padding: 15px;
+        padding: 17px;
+    }
+
+    .competition-card h3 {
+        font-size: 17px;
     }
 }
 
-/* ACCESSIBILITY */
-
 @media (prefers-reduced-motion: reduce) {
+    .competition-dialog,
     .competition-card,
     .submit-button,
     .cancel-button,
     .delete-competition {
-        animation: none;
-        transition: none;
+        animation: none !important;
+        transition: none !important;
     }
 }
