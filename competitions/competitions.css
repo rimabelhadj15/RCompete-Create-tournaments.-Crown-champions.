@@ -468,3 +468,57 @@
         transition: none !important;
     }
 }
+
+
+/* RESPONSIVE MATCH GRID */
+#all-matches-list,
+#competition-tab-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+}
+#all-matches-list > .all-match-card,
+#competition-tab-content > .match-card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+#competition-tab-content > .content-heading,
+#competition-tab-content > .overview-grid,
+#competition-tab-content > .teams-grid,
+#competition-tab-content > .empty-message {
+    grid-column: 1 / -1;
+}
+#competition-tab-content > .match-card {
+    min-width: 0;
+}
+.match-card {
+    padding: 17px 18px;
+}
+.match-teams {
+    gap: 9px;
+}
+.match-teams strong {
+    font-size: clamp(15px, 1.35vw, 19px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+@media (min-width: 1200px) {
+    #all-matches-list,
+    #competition-tab-content {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 620px) {
+    #all-matches-list,
+    #competition-tab-content {
+        grid-template-columns: 1fr;
+    }
+    .match-card {
+        padding: 15px;
+    }
+    .match-teams strong {
+        font-size: 17px;
+    }
+}
