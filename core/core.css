@@ -734,3 +734,102 @@ body {
         flex-direction: column;
     }
 }
+:root {
+    --background: #080d0b;
+    --sidebar: #101714;
+    --surface: #111a16;
+    --surface-hover: #1b2b23;
+    --border: #263a30;
+    --text: #f0f7f3;
+    --muted: #91a99c;
+    --accent: #20b875;
+    --accent-light: #8ed8f0;
+}
+
+body,
+.main-content,
+.app-page {
+    background: #080d0b;
+    color: #f0f7f3;
+}
+
+.sidebar,
+.topbar,
+.stat-card,
+.competition-card,
+.match-card,
+.all-match-card,
+.team-card,
+.empty-state,
+.empty-message {
+    background: #101714;
+    color: #f0f7f3;
+    border-color: #263a30;
+}
+
+.competition-dialog {
+    background: #101714;
+    color: #f0f7f3;
+    border-color: #263a30;
+}
+
+.form-group label,
+.dialog-header h2,
+.detail-header h2,
+.content-heading,
+.competition-card h3,
+.team-card strong,
+.match-teams strong {
+    color: #f0f7f3;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background: #080d0b;
+    color: #f0f7f3;
+    border-color: #263a30;
+}
+
+.cancel-button,
+.match-actions button {
+    background: #1b2b23;
+    color: #8ed8f0;
+}
+
+.competition-tab.active {
+    color: #20b875;
+}
+
+.postponed-match {
+    background: #211d12;
+}
+/* Newly created competition cards */
+.competition-card {
+    background: #263b2b;
+    border: 1px solid #526b3d;
+    color: #ffffff;
+}
+
+.competition-card:hover {
+    background: #304a32;
+    border-color: #8a9b45;
+}
+
+.competition-card h3 {
+    color: #ffffff;
+}
+
+.competition-card .competition-meta,
+.competition-card .competition-details {
+    color: #c0d0b8;
+}
+
+.competition-card .competition-details {
+    border-color: #526b3d;
+}
+
+.competition-card .competition-status {
+    background: #405b36;
+    color: #c8e6a0;
+}
