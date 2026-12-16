@@ -1785,3 +1785,11 @@ a {
         left: 12px;
     }
 }
+
+
+/* Keep the logo clean while the sidebar is still animating. */
+.app-layout:not(.sidebar-hidden) .sidebar > .menu-toggle { opacity: 1; }
+.app-layout.sidebar-transitioning .sidebar > .menu-toggle {
+    opacity: 0 !important;
+    pointer-events: none;
+}
