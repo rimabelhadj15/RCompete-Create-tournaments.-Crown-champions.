@@ -1,0 +1,109 @@
+
+<dialog id="create-competition-dialog" class="competition-dialog">
+
+    <div class="dialog-header">
+        <div>
+            <p class="dialog-tag">NEW TOURNAMENT</p>
+            <h2>Create competition</h2>
+            <p>Set up your competition and add its teams.</p>
+        </div>
+
+        <button type="button" class="close-dialog" id="close-create-dialog">
+            &times;
+        </button>
+    </div>
+
+    <form id="create-competition-form">
+
+        <div class="form-group">
+            <label for="competition-name">Competition name</label>
+            <input
+                type="text"
+                id="competition-name"
+                placeholder="e.g. RCompete League"
+                required
+                maxlength="60"
+            >
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="competition-sport">Sport</label>
+
+                <select id="competition-sport">
+                    <option value="football">Football</option>
+                    <option value="handball">Handball</option>
+                    <option value="volleyball">Volleyball</option>
+                    <option value="pingpong">Ping Pong</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="competition-format">Format</label>
+
+                <select id="competition-format">
+                    <option value="league">League</option>
+                    <option value="knockout">Knockout</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="competition-teams">Team names</label>
+
+            <textarea
+                id="competition-teams"
+                rows="5"
+                placeholder="Enter one team per line&#10;Team A&#10;Team B&#10;Team C"
+                required
+            ></textarea>
+
+            <span class="field-hint">
+                Enter at least 2 teams, one per line.
+            </span>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="matches-at-once">Matches at once</label>
+
+                <input
+                    type="number"
+                    id="matches-at-once"
+                    min="1"
+                    value="1"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="rest-days">Rest days between playing days</label>
+
+                <select id="rest-days">
+                    <option value="0">No rest day</option>
+                    <option value="1" selected>1 day</option>
+                    <option value="2">2 days</option>
+                    <option value="3">3 days</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div id="competition-form-error" class="form-error"></div>
+
+        <div class="dialog-actions">
+            <button type="button" class="cancel-button" id="cancel-create-dialog">
+                Cancel
+            </button>
+
+            <button type="submit" class="submit-button">
+                Create competition
+            </button>
+        </div>
+
+    </form>
+
+</dialog>

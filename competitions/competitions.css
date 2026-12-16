@@ -1,0 +1,391 @@
+
+/* COMPETITION DIALOG */
+
+.competition-dialog {
+    width: min(560px, calc(100% - 30px));
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: auto;
+    padding: 30px;
+    background: #1b2030;
+    color: #f4f5fa;
+    border: 1px solid #343b50;
+    border-radius: 18px;
+}
+
+.competition-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 27px;
+}
+
+.dialog-tag {
+    color: #a99aff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.dialog-header h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.dialog-header p:last-child {
+    color: #9299ad;
+    font-size: 12px;
+}
+
+.close-dialog {
+    background: transparent;
+    border: none;
+    color: #9299ad;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.close-dialog:hover {
+    color: white;
+}
+
+/* FORM */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 19px;
+    flex: 1;
+    min-width: 0;
+}
+
+.form-group label {
+    color: #e4e5ed;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    background: #111522;
+    border: 1px solid #343b50;
+    border-radius: 9px;
+    padding: 12px;
+    color: #f4f5fa;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #8b75ff;
+}
+
+.form-group textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.field-hint {
+    color: #9299ad;
+    font-size: 10px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-error {
+    color: #ff8585;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+/* DIALOG BUTTONS */
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.cancel-button,
+.submit-button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 17px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cancel-button {
+    background: #292f40;
+    color: #c4c7d3;
+}
+
+.submit-button {
+    background: #8b75ff;
+    color: white;
+}
+
+.submit-button:hover {
+    background: #7861ec;
+}
+
+/* COMPETITION CARDS */
+
+.competitions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.competition-card {
+    background: #1b2030;
+    border: 1px solid #2a3041;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.competition-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.competition-card h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.competition-meta {
+    color: #9299ad;
+    font-size: 11px;
+}
+
+.competition-status {
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #263e36;
+    color: #70dbad;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.competition-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #9299ad;
+    font-size: 11px;
+    padding: 12px 0;
+    border-top: 1px solid #2a3041;
+}
+
+/* MATCH LIST */
+
+.competition-matches {
+    margin-top: 18px;
+}
+
+.competition-matches h4 {
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.match-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #151a27;
+    border: 1px solid #2a3041;
+    border-radius: 9px;
+    padding: 13px;
+    margin-bottom: 9px;
+}
+
+.match-information {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.match-information strong {
+    font-size: 12px;
+}
+
+.match-round {
+    color: #9299ad;
+    font-size: 10px;
+}
+
+.match-versus {
+    color: #9299ad;
+    font-weight: 400;
+    margin: 0 5px;
+}
+
+.match-status {
+    color: #a99aff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.postponed-match {
+    border-color: #80613e;
+    background: #292319;
+}
+
+.postponed-match .match-status {
+    color: #ffc58a;
+}
+
+.waiting-match .match-status,
+.bye-match .match-status {
+    color: #9299ad;
+}
+
+.match-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.match-actions button {
+    border: 1px solid #343b50;
+    border-radius: 7px;
+    background: #242b3e;
+    color: #d6d8e2;
+    padding: 7px 10px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.match-actions button:hover {
+    background: #343b50;
+}
+
+.match-actions button[data-match-action="postpone"] {
+    color: #ffc58a;
+}
+
+.match-actions button[data-match-action="restore"] {
+    color: #70dbad;
+}
+
+/* COMPETITION ACTIONS */
+
+.competition-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+.competition-actions button {
+    border: 1px solid #343b50;
+    border-radius: 7px;
+    background: #242b3e;
+    color: #d6d8e2;
+    padding: 9px 12px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.competition-actions .delete-competition:hover {
+    color: #ff8585;
+    border-color: #ff8585;
+}
+
+/* ALL MATCHES PAGE */
+
+.all-match-card {
+    background: #1b2030;
+    border: 1px solid #2a3041;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.all-match-card > .competition-meta {
+    margin-bottom: 10px;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    min-height: 210px;
+    border: 1px dashed #3a4054;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.empty-icon {
+    width: 50px;
+    height: 50px;
+    background: #242b3e;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    margin-bottom: 13px;
+}
+
+.empty-state h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    max-width: 340px;
+    color: #9299ad;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .competition-dialog {
+        padding: 20px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .competition-card {
+        padding: 15px;
+    }
+
+    .match-row {
+        align-items: flex-start;
+    }
+}

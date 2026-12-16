@@ -12,27 +12,27 @@
             <p class="sidebar-label">MENU</p>
 
             <nav class="navigation">
-                <a href="#" class="nav-link active">
+                <a href="#" class="nav-link active" data-page="dashboard">
                     <span class="nav-icon">⌂</span>
                     Dashboard
                 </a>
 
-                <a href="#" class="nav-link">
+                <a href="#" class="nav-link" data-page="competitions">
                     <span class="nav-icon">▦</span>
                     Competitions
                 </a>
 
-                <a href="#" class="nav-link">
+                <a href="#" class="nav-link" data-page="matches">
                     <span class="nav-icon">⚽</span>
                     Matches
                 </a>
 
-                <a href="#" class="nav-link">
+                <a href="#" class="nav-link" data-page="leaderboard">
                     <span class="nav-icon">♛</span>
                     Leaderboard
                 </a>
 
-                <a href="#" class="nav-link">
+                <a href="#" class="nav-link" data-page="settings">
                     <span class="nav-icon">⚙</span>
                     Settings
                 </a>
@@ -50,8 +50,8 @@
 
         <header class="topbar">
             <div>
-                <p class="breadcrumb">Workspace / Dashboard</p>
-                <h1>Dashboard</h1>
+                <p class="breadcrumb">Workspace / <span id="current-page-name">Dashboard</span></p>
+                <h1 id="page-title">Dashboard</h1>
             </div>
 
             <div class="profile">
@@ -60,59 +60,111 @@
             </div>
         </header>
 
-        <section class="welcome-section">
-            <div>
-                <p class="welcome-tag">WELCOME TO RCOMPETE</p>
-                <h2>Every competition<br>starts somewhere.</h2>
-                <p class="welcome-description">
-                    Organize your tournaments, manage matches,
-                    track scores and find your champions.
-                </p>
-            </div>
+        <!-- DASHBOARD -->
 
-            <div class="welcome-decoration">R</div>
+        <section id="page-dashboard" class="app-page">
+
+            <section class="welcome-section">
+                <div>
+                    <p class="welcome-tag">WELCOME TO RCOMPETE</p>
+
+                    <h2>Every competition<br>starts somewhere.</h2>
+
+                    <p class="welcome-description">
+                        Organize tournaments, manage matches,
+                        track scores and find your champions.
+                    </p>
+                </div>
+
+                <div class="welcome-decoration">R</div>
+            </section>
+
+            <section class="stats-section">
+
+                <div class="stat-card">
+                    <p>Total competitions</p>
+                    <h3 id="total-competitions">0</h3>
+                    <span>All your tournaments</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Matches played</p>
+                    <h3 id="total-matches">0</h3>
+                    <span>Across all competitions</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Active competitions</p>
+                    <h3 id="active-competitions">0</h3>
+                    <span>Currently running</span>
+                </div>
+
+            </section>
+
+            <button class="create-button" id="dashboard-create-button">
+                + Create a competition
+            </button>
+
         </section>
 
-        <section class="stats-section">
+        <!-- COMPETITIONS -->
 
-            <div class="stat-card">
-                <p>Total competitions</p>
-                <h3>0</h3>
-                <span>All your tournaments</span>
-            </div>
-
-            <div class="stat-card">
-                <p>Matches played</p>
-                <h3>0</h3>
-                <span>Across all competitions</span>
-            </div>
-
-            <div class="stat-card">
-                <p>Active competitions</p>
-                <h3>0</h3>
-                <span>Currently running</span>
-            </div>
-
-        </section>
-
-        <section class="competitions-section">
+        <section id="page-competitions" class="app-page hidden">
 
             <div class="section-heading">
                 <div>
                     <h2>Your competitions</h2>
-                    <p>Your tournaments will appear here.</p>
+                    <p>Manage tournaments and their matches.</p>
+                </div>
+
+                <button class="create-button" id="open-create-competition">
+                    + Create competition
+                </button>
+            </div>
+
+            <div id="competitions-list" class="competitions-list"></div>
+
+        </section>
+
+        <!-- MATCHES -->
+
+        <section id="page-matches" class="app-page hidden">
+            <div class="section-heading">
+                <div>
+                    <h2>All matches</h2>
+                    <p>Matches from all your competitions.</p>
+                </div>
+            </div>
+
+            <div id="all-matches-list"></div>
+        </section>
+
+        <!-- LEADERBOARD -->
+
+        <section id="page-leaderboard" class="app-page hidden">
+            <div class="section-heading">
+                <div>
+                    <h2>Leaderboards</h2>
+                    <p>Follow the standings of your competitions.</p>
                 </div>
             </div>
 
             <div class="empty-state">
                 <div class="empty-icon">🏆</div>
-                <h3>No competitions yet</h3>
-                <p>
-                    Your next tournament is waiting to be created.
-                    Soon, you'll be able to manage everything here.
-                </p>
+                <h3>No standings yet</h3>
+                <p>Leaderboards will appear here as matches are played.</p>
             </div>
+        </section>
 
+        <!-- SETTINGS -->
+
+        <section id="page-settings" class="app-page hidden">
+            <div class="section-heading">
+                <div>
+                    <h2>Settings</h2>
+                    <p>Manage your RCompete preferences.</p>
+                </div>
+            </div>
         </section>
 
         <footer class="app-footer">
@@ -123,3 +175,5 @@
     </main>
 
 </div>
+
+<div id="competition-modal-container"></div>

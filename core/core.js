@@ -1,4 +1,6 @@
 
+import { initializeCompetitions } from "../competitions/competitions.js";
+
 const app = document.getElementById("app");
 
 async function loadCore() {
@@ -8,12 +10,12 @@ async function loadCore() {
         );
 
         if (!response.ok) {
-            throw new Error("Could not load the core page.");
+            throw new Error("Could not load the dashboard.");
         }
 
-        const html = await response.text();
+        app.innerHTML = await response.text();
 
-        app.innerHTML = html;
+        await initializeCompetitions();
 
     } catch (error) {
         console.error("RCompete loading error:", error);
@@ -21,7 +23,7 @@ async function loadCore() {
         app.innerHTML = `
             <div style="padding: 30px; color: white;">
                 <h2>Something went wrong.</h2>
-                <p>RCompete could not load. Please refresh the page.</p>
+                <p>${error.message}</p>
             </div>
         `;
     }
